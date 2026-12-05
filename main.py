@@ -39,7 +39,14 @@ def build_entry(lines):
     """Assemble the four pitch lines, enforcing the jam's four-line rule."""
     if len(lines) != 4:
         raise ValueError(f"pitch must have exactly 4 lines, got {len(lines)}")
-    return "\n".join(f"{label}: {text}" for label, text in lines)
+    entry = "\n".join(f"{label}: {text}" for label, text in lines)
+    # The jam caps a pitch at 120 words / 800 characters: fail loudly
+    # instead of writing an entry that breaks the rules.
+    if len(entry.split()) > 120:
+        raise ValueError(f"pitch is {len(entry.split())} words, over the 120-word cap")
+    if len(entry) > 800:
+        raise ValueError(f"pitch is {len(entry)} chars, over the 800-char cap")
+    return entry
 
 
 def main():
