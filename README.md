@@ -1,4 +1,4 @@
-# FORTUNE'S FOLD — The Hundred-Play Pitch Jam
+# The Hundred-Play Pitch Jam — v2
 
 [![make.fun · hundred-play-pitch-jam](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/bento14/hundred-play-pitch-jam/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
@@ -20,8 +20,8 @@ Writes the pitch to `/output/entry.txt` (override with `OUTPUT_DIR`).
 ## The pitch
 
 ```
-Name: FORTUNE'S FOLD
-Hook: You write fortune cookies for a seaside town, and every fortune you fold comes true by sunset — typos included.
-Core loop: In the first thirty seconds you pick a customer, choose three words from the day's tray, and fold them into a cookie; then you watch through the shop window as the fortune ripples down the street.
-Why replay: Every run deals a new cast of twelve townsfolk with secret wishes and grudges, and the fortunes you wrote last run return as this run's rumors, so you keep folding to find the one fortune that grants the town's hidden wish.
+Name: THE JUNK-DRAWER DETECTIVE
+Hook: Every town mystery hides in one junk drawer, and only you can read what three random objects mean together.
+Core loop: In the first thirty seconds you yank the drawer open, grab a bent key, a ticket stub and a brass button, and pin them on the corkboard to name the crime.
+Why replay: Every run deals a new drawer of twelve objects, a new suspect and a new crime, your wrong guesses stay pinned as red herrings, and one drawer in a hundred hides the case that got you fired.
 ```
