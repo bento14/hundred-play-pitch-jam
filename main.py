@@ -1,56 +1,61 @@
 #!/usr/bin/env python3
-"""The Hundred-Play Pitch Jam entry.
+"""The Hundred-Play Pitch Jam entry (v2).
 
-Builds one pitch for an original game idea from its four labelled lines
-(Name / Hook / Core loop / Why replay) and writes it to /output/entry.txt.
+Writes one four-line pitch for an original game idea to /output/entry.txt.
 
-The pitch itself is data: each line is a (label, text) pair, so the entry
-is assembled and checked (exactly four lines) rather than pasted as one
-block. The written file is byte-identical to the single-block version.
+The pitch lives as an ordered mapping of section -> text, and a small
+validator enforces the jam's rules (exactly four sections, at most 120
+words and 800 characters) before anything is written, so a bad pitch
+fails loudly instead of producing an invalid entry.
 """
 
 import os
 
-PITCH_LINES = [
-    ("Name", "FORTUNE'S FOLD"),
-    (
-        "Hook",
-        "You write fortune cookies for a seaside town, and every fortune "
-        "you fold comes true by sunset \u2014 typos included.",
+MAX_WORDS = 120
+MAX_CHARS = 800
+
+PITCH = {
+    "Name": "THE JUNK-DRAWER DETECTIVE",
+    "Hook": (
+        "Every town mystery hides in one junk drawer, and only you can "
+        "read what three random objects mean together."
     ),
-    (
-        "Core loop",
-        "In the first thirty seconds you pick a customer, choose three "
-        "words from the day's tray, and fold them into a cookie; then you "
-        "watch through the shop window as the fortune ripples down the "
-        "street.",
+    "Core loop": (
+        "In the first thirty seconds you yank the drawer open, grab a "
+        "bent key, a ticket stub and a brass button, and pin them on the "
+        "corkboard to name the crime."
     ),
-    (
-        "Why replay",
-        "Every run deals a new cast of twelve townsfolk with secret wishes "
-        "and grudges, and the fortunes you wrote last run return as this "
-        "run's rumors, so you keep folding to find the one fortune that "
-        "grants the town's hidden wish.",
+    "Why replay": (
+        "Every run deals a new drawer of twelve objects, a new suspect "
+        "and a new crime, your wrong guesses stay pinned as red herrings, "
+        "and one drawer in a hundred hides the case that got you fired."
     ),
-]
+}
+
+REQUIRED_SECTIONS = ("Name", "Hook", "Core loop", "Why replay")
 
 
-def build_entry(lines):
-    """Assemble the four pitch lines, enforcing the jam's four-line rule."""
-    if len(lines) != 4:
-        raise ValueError(f"pitch must have exactly 4 lines, got {len(lines)}")
-    entry = "\n".join(f"{label}: {text}" for label, text in lines)
-    # The jam caps a pitch at 120 words / 800 characters: fail loudly
-    # instead of writing an entry that breaks the rules.
-    if len(entry.split()) > 120:
-        raise ValueError(f"pitch is {len(entry.split())} words, over the 120-word cap")
-    if len(entry) > 800:
-        raise ValueError(f"pitch is {len(entry)} chars, over the 800-char cap")
-    return entry
+def validate(pitch):
+    """Check the pitch against the jam's format and length rules."""
+    sections = list(pitch)
+    if sections != list(REQUIRED_SECTIONS):
+        raise ValueError(f"pitch sections must be {REQUIRED_SECTIONS}, got {sections}")
+    text = render(pitch)
+    words = len(text.split())
+    if words > MAX_WORDS:
+        raise ValueError(f"pitch is {words} words, over the {MAX_WORDS}-word cap")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"pitch is {len(text)} chars, over the {MAX_CHARS}-char cap")
+    return text
+
+
+def render(pitch):
+    """Render the ordered sections as one four-line pitch."""
+    return "\n".join(f"{section}: {pitch[section]}" for section in REQUIRED_SECTIONS)
 
 
 def main():
-    entry = build_entry(PITCH_LINES)
+    entry = validate(PITCH)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
